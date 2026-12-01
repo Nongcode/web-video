@@ -8,6 +8,7 @@ export const categories: Category[] = [
   { slug: "app-dien-thoai", name: "App điện thoại", icon: "📱", color: "#0891b2" },
   { slug: "app-may-tinh", name: "App máy tính", icon: "💻", color: "#0d9488" },
   { slug: "phan-chia-thi-truong", name: "Danh mục kế hoạch", icon: "📋", color: "#9333ea" },
+  { slug: "yeu-cau-hang-hoa", name: "Yêu cầu hàng hóa", icon: "📦", color: "#0284c7" },
 ];
 
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
