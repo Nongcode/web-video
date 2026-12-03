@@ -1,6 +1,7 @@
-// Thêm một video mới lên Blob và ghi vào chỉ mục (không cần qua trang quản trị).
+// Thêm một video mới: tải file lên Vercel Blob rồi ghi vào bảng videos trên Neon (không cần qua trang quản trị).
 //   node --env-file=.env.local scripts/add-video.mjs <file.mp4> "<tiêu đề>" <slug-danh-mục>
-import { put, list } from "@vercel/blob";
+import { put } from "@vercel/blob";
+import { neon } from "@neondatabase/serverless";
 import { readFileSync, statSync } from "node:fs";
 import { basename, extname } from "node:path";
 
@@ -10,18 +11,14 @@ if (!file || !title || !category) throw new Error('Cần: <file> "<tiêu đề>"
 const slugify = (s) =>
   s.normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const id = slugify(title);
-const INDEX = "index/videos.json";
 
-const { blobs } = await list({ prefix: INDEX, limit: 1 });
-const idx = blobs.find((b) => b.pathname === INDEX);
-const videos = idx ? await (await fetch(`${idx.url}?t=${Date.now()}`, { cache: "no-store" })).json() : [];
-if (videos.some((v) => v.id === id)) throw new Error(`Id "${id}" đã tồn tại`);
+const sql = neon(process.env.DATABASE_URL);
+const [exists] = await sql`SELECT 1 FROM videos WHERE id = ${id}`;
+if (exists) throw new Error(`Id "${id}" đã tồn tại`);
 
 const blob = await put(`videos/${id}${extname(basename(file))}`, readFileSync(file), {
   access: "public", addRandomSuffix: false, allowOverwrite: true, contentType: "video/mp4",
 });
-const entry = { id, title, category, url: blob.url, size: statSync(file).size, uploadedAt: new Date().toISOString() };
-await put(INDEX, JSON.stringify([entry, ...videos]), {
-  access: "public", addRandomSuffix: false, allowOverwrite: true, contentType: "application/json", cacheControlMaxAge: 0,
-});
+const size = statSync(file).size;
+await sql`INSERT INTO videos (id, title, category, url, size) VALUES (${id}, ${title}, ${category}, ${blob.url}, ${size})`;
 console.log("Đã thêm:", id, blob.url);

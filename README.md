@@ -1,9 +1,9 @@
 # Web video HDSD
 
-Next.js trên Vercel. Video và chỉ mục nằm trong Vercel Blob (store public):
-- `videos/<id>.<ext>`: file video
-- `index/videos.json`: danh sách video (tiêu đề, danh mục, đường dẫn)
-- `comments/<id>.json`: góp ý của từng video
+Next.js trên Vercel. Dữ liệu nằm trong Postgres (Neon), file video nằm trong Vercel Blob (store public):
+- Bảng `videos`: danh sách video (tiêu đề, danh mục, đường dẫn file, trạng thái duyệt)
+- Bảng `comments`: góp ý của từng video (có mốc thời gian và trạng thái)
+- File video: `videos/<id>.<ext>` trên Blob
 
 Danh mục cố định trong `lib/categories.ts`.
 
@@ -11,8 +11,8 @@ Danh mục cố định trong `lib/categories.ts`.
 1. Vercel → Storage → Blob (Public) → Connect Project.
 2. Settings → Environment Variables: `ADMIN_PASSWORD`.
 3. Redeploy.
-4. Chuyển video cũ lên Blob (chạy một lần, cần token Blob ở máy):
-   `vercel env pull .env.local`, rồi `node --env-file=.env.local scripts/migrate-videos.mjs`
+4. Nạp danh sách video vào Neon (chạy một lần, cần `DATABASE_URL` trong `.env.local`):
+   `vercel env pull .env.local`, rồi `node --env-file=.env.local scripts/seed-videos.mjs`
 
 ## Quản trị video
 Vào `/admin`, nhập `ADMIN_PASSWORD`:
@@ -21,4 +21,4 @@ Vào `/admin`, nhập `ADMIN_PASSWORD`:
 - **Xoá:** Xoá video, kèm file và góp ý của nó.
 
 ## Chạy local
-`npm install` rồi `npm run dev` (cần `.env.local` có token Blob để xem dữ liệu thật).
+`npm install` rồi `npm run dev` (cần `.env.local` có `DATABASE_URL` và token Blob).

@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@file-viewer/doc": "^3.3.5",
+    "@neondatabase/serverless": "^1.2.2",
     "@vercel/blob": "^2.9.0",
     "docx-preview": "^0.4.1",
     "exceljs": "^4.4.0",
