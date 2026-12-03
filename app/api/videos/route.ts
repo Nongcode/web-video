@@ -1,8 +1,8 @@
-import { del } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { categories } from "@/lib/categories";
 import { readVideos, checkPassword, denied } from "@/lib/store";
 import { addVideo, updateVideo, deleteVideo, openCommentCount } from "@/lib/db";
+import { deleteByUrl } from "@/lib/r2";
 import type { Video } from "@/lib/videos";
 
 export const dynamic = "force-dynamic";
@@ -10,14 +10,13 @@ export const dynamic = "force-dynamic";
 const okCategory = (c: unknown): c is string => typeof c === "string" && categories.some((x) => x.slug === c);
 const okTitle = (t: unknown): t is string => typeof t === "string" && t.trim().length > 0 && t.trim().length <= 200;
 
-// Xoá file trên Blob. Lỗi ở đây không làm hỏng dữ liệu đã xoá trong Postgres, chỉ ghi log.
-// File local (/videos/...) không có trên Blob nên bỏ qua.
+// Xoá file trên R2. Lỗi ở đây không làm hỏng dữ liệu đã xoá trong Neon, chỉ ghi log.
+// File không thuộc R2 (ví dụ /videos/... trong public) được bỏ qua.
 async function removeFile(url: string) {
-  if (!url.startsWith("https://")) return;
   try {
-    await del(url);
+    await deleteByUrl(url);
   } catch (e) {
-    console.error("Không xoá được file trên Blob:", url, e);
+    console.error("Không xoá được file trên R2:", url, e);
   }
 }
 

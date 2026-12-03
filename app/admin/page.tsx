@@ -1,11 +1,29 @@
 "use client";
-import { upload } from "@vercel/blob/client";
 import { useEffect, useRef, useState } from "react";
 import { categories } from "@/lib/categories";
 import { slugify, type Video } from "@/lib/videos";
 
 const api = (path: string, method: string, body: object) =>
   fetch(path, { method, body: JSON.stringify(body), headers: { "Content-Type": "application/json" } });
+
+// Lấy URL ký sẵn từ server rồi tải thẳng file lên R2, trả về URL công khai của file
+async function uploadFile(pw: string, id: string, f: File, onProgress: (pct: number) => void): Promise<string> {
+  const contentType = f.type || "video/mp4";
+  const ext = f.name.split(".").pop() ?? "mp4";
+  const res = await api("/api/upload", "POST", { password: pw, id, ext, contentType });
+  if (!res.ok) throw new Error((await res.json()).error);
+  const { uploadUrl, url } = await res.json();
+  await new Promise<void>((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("PUT", uploadUrl);
+    xhr.setRequestHeader("Content-Type", contentType);
+    xhr.upload.onprogress = (e) => e.lengthComputable && onProgress((e.loaded / e.total) * 100);
+    xhr.onload = () => (xhr.status >= 200 && xhr.status < 300 ? resolve() : reject(new Error(`Tải lên thất bại (${xhr.status})`)));
+    xhr.onerror = () => reject(new Error("Lỗi mạng khi tải lên"));
+    xhr.send(f);
+  });
+  return url;
+}
 
 export default function Admin() {
   const [pw, setPw] = useState("");
@@ -45,14 +63,10 @@ export default function Admin() {
     setErr("");
     try {
       const id = `${slugify(title)}-${Date.now().toString(36)}`;
-      const ext = file.name.split(".").pop() ?? "mp4";
       setMsg("Đang tải lên…");
-      const blob = await upload(`videos/${id}.${ext}`, file, {
-        access: "public", handleUploadUrl: "/api/upload", clientPayload: pw, multipart: true,
-        onUploadProgress: (p) => setMsg(`Đang tải lên: ${p.percentage.toFixed(0)}%`),
-      });
+      const url = await uploadFile(pw, id, file, (p) => setMsg(`Đang tải lên: ${p.toFixed(0)}%`));
       setMsg("Đang lưu thông tin…");
-      const res = await api("/api/videos", "POST", { password: pw, id, title, category, url: blob.url, size: file.size });
+      const res = await api("/api/videos", "POST", { password: pw, id, title, category, url, size: file.size });
       if (!res.ok) throw new Error((await res.json()).error);
       setMsg("Đã thêm video.");
       setFile(null);
@@ -76,12 +90,8 @@ export default function Admin() {
     setErr("");
     setMsg(`Đang thay "${v.title}"…`);
     try {
-      const ext = f.name.split(".").pop() ?? "mp4";
-      const blob = await upload(`videos/${v.id}-${Date.now().toString(36)}.${ext}`, f, {
-        access: "public", handleUploadUrl: "/api/upload", clientPayload: pw, multipart: true,
-        onUploadProgress: (p) => setMsg(`Đang tải lên: ${p.percentage.toFixed(0)}%`),
-      });
-      const res = await api("/api/videos", "PATCH", { password: pw, id: v.id, url: blob.url, size: f.size });
+      const url = await uploadFile(pw, v.id, f, (p) => setMsg(`Đang tải lên: ${p.toFixed(0)}%`));
+      const res = await api("/api/videos", "PATCH", { password: pw, id: v.id, url, size: f.size });
       if (!res.ok) throw new Error((await res.json()).error);
       setMsg("Đã thay video.");
       load();
