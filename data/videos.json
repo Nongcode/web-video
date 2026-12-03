@@ -1,110 +1,298 @@
 [
   {
-    "id": "huong-dan-phan-chia-thi-truong-theo-phong-ban",
-    "title": "Phan chia thi truong theo phong ban",
-    "size": 14630147,
-    "mtime": 1795233174040.0066
-  },
-  {
-    "id": "huong-dan-phan-chia-thi-truong-theo-nhan-vien",
-    "title": "Phan chia thi truong theo nhan vien",
-    "size": 14908074,
-    "mtime": 1795230540874.1638
-  },
-  {
-    "id": "cai-dat-ung-dung",
-    "title": "Cai dat ung dung",
-    "size": 6969512,
-    "mtime": 1795074561135.1467
-  },
-  {
     "id": "huong-dan-danh-muc-nhien-lieu",
     "title": "Danh muc nhien lieu",
+    "category": "xe",
+    "url": "/videos/huong-dan-danh-muc-nhien-lieu.mp4",
     "size": 9796991,
-    "mtime": 1794975470227.8494
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
   },
   {
     "id": "huong-dan-danh-muc-xe",
     "title": "Danh muc xe",
-    "size": 13735368,
-    "mtime": 1794975460557.1384
+    "category": "xe",
+    "url": "/videos/huong-dan-danh-muc-xe.mp4",
+    "size": 13488780,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
   },
   {
     "id": "huong-dan-danh-muc-lai-xe-ngoai",
     "title": "Danh muc lai xe ngoai",
+    "category": "xe",
+    "url": "/videos/huong-dan-danh-muc-lai-xe-ngoai.mp4",
     "size": 12476656,
-    "mtime": 1794973946279.6929
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
   },
   {
     "id": "huong-dan-danh-muc-bien-so-xe",
     "title": "Danh muc bien so xe",
+    "category": "xe",
+    "url": "/videos/huong-dan-danh-muc-bien-so-xe.mp4",
     "size": 12153425,
-    "mtime": 1794972058996.366
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
   },
   {
     "id": "huong-dan-danh-muc-tai-trong-xe",
     "title": "Danh muc tai trong xe",
+    "category": "xe",
+    "url": "/videos/huong-dan-danh-muc-tai-trong-xe.mp4",
     "size": 13191309,
-    "mtime": 1794970447294.7556
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
   },
   {
     "id": "huong-dan-danh-muc-dong-xe",
     "title": "Danh muc dong xe",
+    "category": "xe",
+    "url": "/videos/huong-dan-danh-muc-dong-xe.mp4",
     "size": 13122759,
-    "mtime": 1794968916430.3708
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
   },
   {
     "id": "huong-dan-danh-muc-doi-xe",
     "title": "Danh muc doi xe",
+    "category": "xe",
+    "url": "/videos/huong-dan-danh-muc-doi-xe.mp4",
     "size": 11584307,
-    "mtime": 1794967666540.5815
-  },
-  {
-    "id": "huong-dan-danh-muc-tieu-muc",
-    "title": "Danh muc tieu muc",
-    "size": 14454547,
-    "mtime": 1794911201100.552
-  },
-  {
-    "id": "huong-dan-danh-muc-muc",
-    "title": "Danh muc muc",
-    "size": 14151378,
-    "mtime": 1794911093995.2964
-  },
-  {
-    "id": "huong-dan-danh-muc-chuong",
-    "title": "Danh muc chuong",
-    "size": 12958201,
-    "mtime": 1794910988225.9753
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
   },
   {
     "id": "huong-dan-danh-muc-model-xe",
     "title": "Danh muc model xe",
-    "size": 13040939,
-    "mtime": 1794910875228.2898
+    "category": "xe",
+    "url": "/videos/huong-dan-danh-muc-model-xe.mp4",
+    "size": 12663663,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
   },
   {
     "id": "huong-dan-danh-muc-loai-xe",
     "title": "Danh muc loai xe",
-    "size": 11298814,
-    "mtime": 1794908581842.9387
+    "category": "xe",
+    "url": "/videos/huong-dan-danh-muc-loai-xe.mp4",
+    "size": 11189053,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
   },
   {
     "id": "huong-dan-danh-muc-hang-xe",
     "title": "Danh muc hang xe",
-    "size": 11254180,
-    "mtime": 1794908102240.276
+    "category": "xe",
+    "url": "/videos/huong-dan-danh-muc-hang-xe.mp4",
+    "size": 11146709,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-danh-muc-tieu-muc",
+    "title": "Danh muc tieu muc",
+    "category": "chung",
+    "url": "/videos/huong-dan-danh-muc-tieu-muc.mp4",
+    "size": 14454547,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-danh-muc-muc",
+    "title": "Danh muc muc",
+    "category": "chung",
+    "url": "/videos/huong-dan-danh-muc-muc.mp4",
+    "size": 14151378,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-danh-muc-chuong",
+    "title": "Danh muc chuong",
+    "category": "chung",
+    "url": "/videos/huong-dan-danh-muc-chuong.mp4",
+    "size": 12958201,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
   },
   {
     "id": "huong-dan-danh-muc-ngan-hang",
     "title": "Danh muc ngan hang",
+    "category": "chung",
+    "url": "/videos/huong-dan-danh-muc-ngan-hang.mp4",
     "size": 14837848,
-    "mtime": 1794898812708.1619
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
   },
   {
     "id": "huong-dan-danh-muc-linh-vuc-cong-ty-kinh-doanh",
     "title": "Danh muc linh vuc cong ty kinh doanh",
+    "category": "chung",
+    "url": "/videos/huong-dan-danh-muc-linh-vuc-cong-ty-kinh-doanh.mp4",
     "size": 13149116,
-    "mtime": 1794470997534.0918
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "cai-dat-ung-dung",
+    "title": "Cai dat ung dung",
+    "category": "app-dien-thoai",
+    "url": "/videos/cai-dat-ung-dung.mp4",
+    "size": 7023336,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-cai-dat-ung-dung-may-tinh",
+    "title": "Hướng dẫn cài đặt ứng dụng máy tính",
+    "category": "app-may-tinh",
+    "url": "/videos/huong-dan-cai-dat-ung-dung-may-tinh.mp4",
+    "size": 8409627,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-ke-hoach-ban-hang-nhan-vien",
+    "title": "Hướng dẫn kế hoạch bán hàng nhân viên",
+    "category": "phan-chia-thi-truong",
+    "url": "/videos/huong-dan-ke-hoach-ban-hang-nhan-vien.mp4",
+    "size": 13615072,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-ke-hoach-phat-trien-thi-truong-nhan-vien",
+    "title": "Hướng dẫn kế hoạch phát triển thị trường nhân viên",
+    "category": "phan-chia-thi-truong",
+    "url": "/videos/huong-dan-ke-hoach-phat-trien-thi-truong-nhan-vien.mp4",
+    "size": 13553183,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-phan-chia-thi-truong-theo-phong-ban",
+    "title": "Phan chia thi truong theo phong ban",
+    "category": "phan-chia-thi-truong",
+    "url": "/videos/huong-dan-phan-chia-thi-truong-theo-phong-ban.mp4",
+    "size": 14630147,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-phan-chia-thi-truong-theo-nhan-vien",
+    "title": "Phan chia thi truong theo nhan vien",
+    "category": "phan-chia-thi-truong",
+    "url": "/videos/huong-dan-phan-chia-thi-truong-theo-nhan-vien.mp4",
+    "size": 14908074,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-giao-chi-tieu-kinh-doanh-theo-nhan-vien",
+    "title": "Hướng dẫn giao chỉ tiêu kinh doanh theo nhân viên",
+    "category": "phan-chia-thi-truong",
+    "url": "/videos/huong-dan-giao-chi-tieu-kinh-doanh-theo-nhan-vien.mp4",
+    "size": 13302761,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-giao-chi-tieu-kinh-doanh-theo-phong-ban",
+    "title": "Hướng dẫn giao chỉ tiêu kinh doanh theo phòng ban",
+    "category": "phan-chia-thi-truong",
+    "url": "/videos/huong-dan-giao-chi-tieu-kinh-doanh-theo-phong-ban.mp4",
+    "size": 13771997,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-tao-nhiem-vu-tu-tin-nhan-chat",
+    "title": "Hướng dẫn tạo nhiệm vụ từ tin nhắn chat",
+    "category": "chung",
+    "url": "/videos/huong-dan-tao-nhiem-vu-tu-tin-nhan-chat.mp4",
+    "size": 10287446,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-nhac-viec",
+    "title": "Hướng dẫn sử dụng chức năng nhắc việc",
+    "category": "chung",
+    "url": "/videos/huong-dan-nhac-viec.mp4",
+    "size": 3232455,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-app-cham-cong-va-lich-su",
+    "title": "Hướng dẫn app chấm công và lịch sử",
+    "category": "app-dien-thoai",
+    "url": "/videos/huong-dan-app-cham-cong-va-lich-su.mp4",
+    "size": 7667106,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-app-tao-don-cham-cong",
+    "title": "Hướng dẫn app tạo đơn chấm công",
+    "category": "app-dien-thoai",
+    "url": "/videos/huong-dan-app-tao-don-cham-cong.mp4",
+    "size": 14552909,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-app-tao-phieu-giao-viec-cong-tac",
+    "title": "Hướng dẫn app tạo phiếu giao việc công tác",
+    "category": "app-dien-thoai",
+    "url": "/videos/huong-dan-app-tao-phieu-giao-viec-cong-tac.mp4",
+    "size": 7457628,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-cap-nhat-ho-so-ca-nhan",
+    "title": "Hướng dẫn cập nhật hồ sơ cá nhân",
+    "category": "chung",
+    "url": "/videos/huong-dan-cap-nhat-ho-so-ca-nhan.mp4",
+    "size": 3741754,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-xem-ho-so-ca-nhan",
+    "title": "Hướng dẫn xem hồ sơ cá nhân",
+    "category": "chung",
+    "url": "/videos/huong-dan-xem-ho-so-ca-nhan.mp4",
+    "size": 6616524,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-doi-mat-khau",
+    "title": "Hướng dẫn đổi mật khẩu",
+    "category": "chung",
+    "url": "/videos/huong-dan-doi-mat-khau.mp4",
+    "size": 4357594,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-yc-xuat-giu",
+    "title": "Hướng dẫn yêu cầu xuất giữ hàng",
+    "category": "yeu-cau-hang-hoa",
+    "url": "/videos/huong-dan-yc-xuat-giu.mp4",
+    "size": 12897523,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-yc-gia-han-giu-hang",
+    "title": "Hướng dẫn yêu cầu gia hạn giữ hàng",
+    "category": "yeu-cau-hang-hoa",
+    "url": "/videos/huong-dan-yc-gia-han-giu-hang.mp4",
+    "size": 11050432,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-yc-huy-hang-giu",
+    "title": "Hướng dẫn yêu cầu huỷ hàng giữ",
+    "category": "yeu-cau-hang-hoa",
+    "url": "/videos/huong-dan-yc-huy-hang-giu.mp4",
+    "size": 10073898,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-yc-dieu-chuyen-hang-giu",
+    "title": "Hướng dẫn yêu cầu điều chuyển hàng giữ",
+    "category": "yeu-cau-hang-hoa",
+    "url": "/videos/huong-dan-yc-dieu-chuyen-hang-giu.mp4",
+    "size": 10208184,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-tinh-trang-phong-hop",
+    "title": "Hướng dẫn tình trạng phòng họp",
+    "category": "quan-ly-phong-hop",
+    "url": "/videos/huong-dan-tinh-trang-phong-hop.mp4",
+    "size": 5194632,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "huong-dan-dang-ky-phong-hop",
+    "title": "Hướng dẫn đăng ký phòng họp",
+    "category": "quan-ly-phong-hop",
+    "url": "/videos/huong-dan-dang-ky-phong-hop.mp4",
+    "size": 9831978,
+    "uploadedAt": "2026-12-03T00:00:00.000Z"
   }
 ]
