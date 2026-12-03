@@ -8,7 +8,9 @@ export default function VideoCard({ v }: { v: Video }) {
   return (
     <Link href={`/v/${v.id}`} className="card">
       <div className="thumb">
-        <video src={`${v.url}#t=0.5`} preload="metadata" muted />
+        <div className="thumb-ph" style={{ background: cat ? `linear-gradient(135deg, ${cat.color}, #0f172a)` : "#334155" }} aria-hidden="true">
+          <span>{cat?.icon ?? "🎬"}</span>
+        </div>
         <span className="play">▶</span>
         <CommentBadge id={v.id} />
         {v.approved && <span className="approved-tag card-approved">✓ Đã duyệt</span>}
